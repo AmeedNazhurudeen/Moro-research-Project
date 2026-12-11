@@ -1,0 +1,82 @@
+{
+ "plain E": {
+  "P3": {
+   "iou": 0.851,
+   "found": 9,
+   "merged": 1,
+   "split": 0
+  },
+  "P4": {
+   "iou": 0.817,
+   "found": 11,
+   "merged": 1,
+   "split": 4
+  },
+  "P5": {
+   "iou": 0.764,
+   "found": 9,
+   "merged": 2,
+   "split": 1
+  }
+ },
+ "v2 soft cap (H=0.8)": {
+  "P3": {
+   "iou": 0.853,
+   "found": 9,
+   "merged": 1,
+   "split": 0
+  },
+  "P4": {
+   "iou": 0.8,
+   "found": 11,
+   "merged": 1,
+   "split": 3
+  },
+  "P5": {
+   "iou": 0.823,
+   "found": 10,
+   "merged": 2,
+   "split": 0
+  }
+ },
+ "v1 hard cap (old default)": {
+  "P3": {
+   "iou": 0.853,
+   "found": 9,
+   "merged": 1,
+   "split": 0
+  },
+  "P4": {
+   "iou": 0.776,
+   "found": 11,
+   "merged": 1,
+   "split": 2
+  },
+  "P5": {
+   "iou": 0.826,
+   "found": 10,
+   "merged": 2,
+   "split": 0
+  }
+ },
+ "no cap, prior only": {
+  "P3": {
+   "iou": 0.851,
+   "found": 9,
+   "merged": 1,
+   "split": 0
+  },
+  "P4": {
+   "iou": 0.817,
+   "found": 11,
+   "merged": 1,
+   "split": 4
+  },
+  "P5": {
+   "iou": 0.757,
+   "found": 9,
+   "merged": 2,
+   "split": 1
+  }
+ }
+}

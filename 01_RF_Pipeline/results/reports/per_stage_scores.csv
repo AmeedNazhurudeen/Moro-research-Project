@@ -1,0 +1,4 @@
+held_out_stage,stem_iou_raw,stem_iou_smoothed,leaf_iou_smoothed,accuracy,mIoU
+P2,0.6457,0.6954,0.9456,0.9516,0.8205
+P3,0.7362,0.7722,0.9245,0.9399,0.8484
+P5,0.6006,0.6368,0.9437,0.9487,0.7902

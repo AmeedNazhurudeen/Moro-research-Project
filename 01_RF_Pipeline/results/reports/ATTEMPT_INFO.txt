@@ -1,0 +1,26 @@
+ATTEMPT INFO
+============================================================
+created      : 2026-08-26 00:39:19
+folder       : attempt_02__FINAL-tuned-et-smooth
+
+CONFIG
+------------------------------------------------------------
+  algorithm             ExtraTrees
+  ks                    (20, 50, 100)
+  n_estimators          500
+  max_depth             20
+  min_samples_leaf      4
+  max_features          log2
+  class_weight          {0: 3.0, 1: 1.0}
+  random_state          42
+  smooth_mode           soft
+  smooth_k              96
+  smooth_rounds         1
+  conf_threshold        0.55
+  test_size             0.3
+  note                  FINAL-tuned-et-smooth
+
+RESULTS
+------------------------------------------------------------
+  random hold-out    accuracy 0.9562  stem IoU 0.7610  mIoU 0.8551
+  leave-one-stage    accuracy 0.9234  stem IoU 0.6263  mIoU 0.7683

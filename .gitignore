@@ -216,3 +216,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Ameed upload: raw data, caches, models, backups
+data/
+_cache/
+_eval_cache/
+_feature_cache/
+__pycache__/
+_backup*/
+_TO_DELETE*/
+.playwright-mcp/
+.vscode/
+*.ply
+*.pkl
+*.npy
+*.laz
+*.las
+*.joblib
+# over 50 MB, not uploaded
+02_Presentations/Shared_Code/**/*.zip

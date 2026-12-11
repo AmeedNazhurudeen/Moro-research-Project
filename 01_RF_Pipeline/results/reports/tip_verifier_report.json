@@ -1,0 +1,43 @@
+{
+ "train_candidates": 51,
+ "real_tips": 37,
+ "spurious": 14,
+ "per_scan": {
+  "P2": {
+   "candidates": 9,
+   "tips": 8
+  },
+  "P3": {
+   "candidates": 9,
+   "tips": 9
+  },
+  "P4": {
+   "candidates": 21,
+   "tips": 12
+  },
+  "P5": {
+   "candidates": 12,
+   "tips": 8
+  }
+ },
+ "feature_importance": {
+  "persistence": 0.1699,
+  "pers_over_Dmax": 0.1682,
+  "normal_z": 0.1069,
+  "pers_over_D": 0.0982,
+  "radial_rel": 0.0671,
+  "pers_rank": 0.0607,
+  "rank_D": 0.0572,
+  "Dmax": 0.043,
+  "D_over_Dmax": 0.0357,
+  "height_above_base": 0.0278,
+  "straightness": 0.0277,
+  "D_tip": 0.026,
+  "height_rel": 0.0236,
+  "radial": 0.0233,
+  "surf_var": 0.0203,
+  "vert_frac": 0.018,
+  "plant_h": 0.0164,
+  "n_cand": 0.01
+ }
+}

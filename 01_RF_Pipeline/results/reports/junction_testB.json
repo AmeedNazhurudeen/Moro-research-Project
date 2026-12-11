@@ -1,0 +1,50 @@
+{
+ "base|P2": {
+  "points": 207301,
+  "stem": 18319,
+  "unsure": 5888,
+  "unsure_pct": 2.84
+ },
+ "junc|P2": {
+  "points": 207301,
+  "stem": 15551,
+  "unsure": 4018,
+  "unsure_pct": 1.94
+ },
+ "base|P3": {
+  "points": 436221,
+  "stem": 35277,
+  "unsure": 11026,
+  "unsure_pct": 2.53
+ },
+ "junc|P3": {
+  "points": 436221,
+  "stem": 26963,
+  "unsure": 5782,
+  "unsure_pct": 1.33
+ },
+ "base|P4": {
+  "points": 252121,
+  "stem": 19713,
+  "unsure": 7443,
+  "unsure_pct": 2.95
+ },
+ "junc|P4": {
+  "points": 252121,
+  "stem": 13346,
+  "unsure": 3702,
+  "unsure_pct": 1.47
+ },
+ "base|P5": {
+  "points": 306007,
+  "stem": 21498,
+  "unsure": 8284,
+  "unsure_pct": 2.71
+ },
+ "junc|P5": {
+  "points": 306007,
+  "stem": 16688,
+  "unsure": 5399,
+  "unsure_pct": 1.76
+ }
+}
