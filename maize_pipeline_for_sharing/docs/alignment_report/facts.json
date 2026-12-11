@@ -1,0 +1,451 @@
+{
+  "alignment": {
+    "230601": {
+      "dx_cm": 0.7,
+      "dy_cm": 2.8,
+      "dz_cm": -3.9,
+      "method": "global shift (stem_base, 1 of 2 section matches agree); refined by matching 12 of 39 stems to 230621 (-6.3 / -23.2 cm)",
+      "confidence": "medium",
+      "notes": [
+        "residual of agreeing sections 0.0 cm (RMS)",
+        "stem positions matched to 230621"
+      ],
+      "sections_total": 10,
+      "sections_used": 1
+    },
+    "230621": {
+      "dx_cm": 0.2,
+      "dy_cm": 2.9,
+      "dz_cm": 1.3,
+      "method": "global shift (soil_relief+stem_base, 9 of 9 section matches agree)",
+      "confidence": "high",
+      "notes": [
+        "residual of agreeing sections 0.9 cm (RMS)"
+      ],
+      "sections_total": 10,
+      "sections_used": 9
+    },
+    "230629": {
+      "dx_cm": 0.0,
+      "dy_cm": 0.0,
+      "dz_cm": 0.0,
+      "method": "reference",
+      "confidence": "high",
+      "notes": [],
+      "sections_total": 0,
+      "sections_used": 0
+    },
+    "230705": {
+      "dx_cm": 3.6,
+      "dy_cm": 10.1,
+      "dz_cm": 2.4,
+      "method": "global shift (soil_relief+stem_base, 7 of 7 section matches agree)",
+      "confidence": "medium",
+      "notes": [
+        "residual of agreeing sections 1.2 cm (RMS)"
+      ],
+      "sections_total": 10,
+      "sections_used": 7
+    },
+    "230711": {
+      "dx_cm": 4.3,
+      "dy_cm": 3.4,
+      "dz_cm": -1.5,
+      "method": "global shift (soil_relief+stem_base, 7 of 9 section matches agree)",
+      "confidence": "high",
+      "notes": [
+        "residual of agreeing sections 0.8 cm (RMS)"
+      ],
+      "sections_total": 10,
+      "sections_used": 7
+    }
+  },
+  "alignment_summary_csv": [
+    {
+      "date": "230601",
+      "dx_cm": "7.0",
+      "dy_cm": "26.0",
+      "dz_cm": "-3.9",
+      "method": "global shift (stem_base, 1 of 2 section matches agree)",
+      "confidence": "low",
+      "notes": "residual of agreeing sections 0.0 cm (RMS)"
+    },
+    {
+      "date": "230621",
+      "dx_cm": "0.2",
+      "dy_cm": "2.9",
+      "dz_cm": "1.3",
+      "method": "global shift (soil_relief+stem_base, 9 of 9 section matches agree)",
+      "confidence": "high",
+      "notes": "residual of agreeing sections 0.9 cm (RMS)"
+    },
+    {
+      "date": "230629",
+      "dx_cm": "0.0",
+      "dy_cm": "0.0",
+      "dz_cm": "0.0",
+      "method": "reference",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "date": "230705",
+      "dx_cm": "3.6",
+      "dy_cm": "10.1",
+      "dz_cm": "2.4",
+      "method": "global shift (soil_relief+stem_base, 7 of 7 section matches agree)",
+      "confidence": "medium",
+      "notes": "residual of agreeing sections 1.2 cm (RMS)"
+    },
+    {
+      "date": "230711",
+      "dx_cm": "4.3",
+      "dy_cm": "3.4",
+      "dz_cm": "-1.5",
+      "method": "global shift (soil_relief+stem_base, 7 of 9 section matches agree)",
+      "confidence": "high",
+      "notes": "residual of agreeing sections 0.8 cm (RMS)"
+    }
+  ],
+  "stems": {
+    "230601": {
+      "n_candidates": 176,
+      "n_column_ok": 42,
+      "n_stems": 39,
+      "n_blobs": 230,
+      "n_blobs_removed": 197,
+      "points_removed_share": 0.5055853677668218,
+      "points_removed": 109574,
+      "n_stems_total": 44,
+      "n_guided": 5,
+      "n_outside_groups": 16,
+      "n_off_row": 5,
+      "n_named": 21,
+      "n_groups": 19,
+      "group_gap_m": 0.12
+    },
+    "230621": {
+      "n_candidates": 763,
+      "n_column_ok": 107,
+      "n_stems": 104,
+      "n_blobs": 904,
+      "n_blobs_removed": 798,
+      "points_removed_share": 0.0997871602110596,
+      "points_removed": 486559,
+      "n_stems_total": 130,
+      "n_guided": 26,
+      "n_outside_groups": 7,
+      "n_off_row": 64,
+      "n_named": 53,
+      "n_groups": 19,
+      "group_gap_m": 0.12
+    },
+    "230629": {
+      "n_candidates": 600,
+      "n_column_ok": 94,
+      "n_stems": 90,
+      "n_blobs": 839,
+      "n_blobs_removed": 599,
+      "points_removed_share": 0.029564361503688796,
+      "points_removed": 274116,
+      "n_stems_total": 90,
+      "n_guided": 0,
+      "n_outside_groups": 4,
+      "n_off_row": 40,
+      "n_named": 45,
+      "n_groups": 19,
+      "group_gap_m": 0.12
+    },
+    "230705": {
+      "n_candidates": 461,
+      "n_column_ok": 66,
+      "n_stems": 66,
+      "n_blobs": 752,
+      "n_blobs_removed": 474,
+      "points_removed_share": 0.012669907126393487,
+      "points_removed": 199236,
+      "n_stems_total": 82,
+      "n_guided": 16,
+      "n_outside_groups": 3,
+      "n_off_row": 30,
+      "n_named": 43,
+      "n_groups": 19,
+      "group_gap_m": 0.12
+    },
+    "230711": {
+      "n_candidates": 410,
+      "n_column_ok": 62,
+      "n_stems": 61,
+      "n_blobs": 784,
+      "n_blobs_removed": 423,
+      "points_removed_share": 0.00895060558780092,
+      "points_removed": 186119,
+      "n_stems_total": 77,
+      "n_guided": 16,
+      "n_outside_groups": 7,
+      "n_off_row": 28,
+      "n_named": 34,
+      "n_groups": 19,
+      "group_gap_m": 0.12
+    }
+  },
+  "register": {
+    "n_plants": 55,
+    "n_groups": 19,
+    "seen": {
+      "2": 24,
+      "3": 7,
+      "4": 11,
+      "5": 13
+    },
+    "group_sizes": {
+      "1": 1,
+      "4": 3,
+      "2": 9,
+      "3": 3,
+      "5": 3
+    }
+  },
+  "fadly": {
+    "230601": {
+      "candidate_axes": 1,
+      "register_plants_with_axis": 0,
+      "axes_not_in_register": 1,
+      "plants_present": 0,
+      "assigned_point_share": 0.0,
+      "stem_hints": 0,
+      "model_note": "model saved with scikit-learn 1.7.2, loaded with 1.8.0",
+      "match_median_cm": null,
+      "match_max_cm": null
+    },
+    "230621": {
+      "candidate_axes": 23,
+      "register_plants_with_axis": 23,
+      "axes_not_in_register": 0,
+      "plants_present": 23,
+      "assigned_point_share": 0.7197410858728361,
+      "stem_hints": 17,
+      "model_note": "model saved with scikit-learn 1.7.2, loaded with 1.8.0",
+      "match_median_cm": 1.2,
+      "match_max_cm": 2.2
+    },
+    "230629": {
+      "candidate_axes": 24,
+      "register_plants_with_axis": 24,
+      "axes_not_in_register": 0,
+      "plants_present": 24,
+      "assigned_point_share": 0.8016950510701429,
+      "stem_hints": 22,
+      "model_note": "model saved with scikit-learn 1.7.2, loaded with 1.8.0",
+      "match_median_cm": 1.1,
+      "match_max_cm": 6.4
+    },
+    "230705": {
+      "candidate_axes": 19,
+      "register_plants_with_axis": 19,
+      "axes_not_in_register": 0,
+      "plants_present": 19,
+      "assigned_point_share": 0.6490460874439541,
+      "stem_hints": 15,
+      "model_note": "model saved with scikit-learn 1.7.2, loaded with 1.8.0",
+      "match_median_cm": 1.3,
+      "match_max_cm": 3.0
+    },
+    "230711": {
+      "candidate_axes": 21,
+      "register_plants_with_axis": 19,
+      "axes_not_in_register": 2,
+      "plants_present": 19,
+      "assigned_point_share": 0.5308192836599064,
+      "stem_hints": 16,
+      "model_note": "model saved with scikit-learn 1.7.2, loaded with 1.8.0",
+      "match_median_cm": 1.5,
+      "match_max_cm": 5.1
+    }
+  },
+  "stem_to_register_cm": {
+    "230601": {
+      "n": 21,
+      "median": 0.86,
+      "p90": 1.32,
+      "max": 1.85
+    },
+    "230621": {
+      "n": 53,
+      "median": 0.79,
+      "p90": 1.41,
+      "max": 2.44
+    },
+    "230629": {
+      "n": 45,
+      "median": 0.88,
+      "p90": 1.56,
+      "max": 2.17
+    },
+    "230705": {
+      "n": 43,
+      "median": 0.91,
+      "p90": 1.86,
+      "max": 2.37
+    },
+    "230711": {
+      "n": 34,
+      "median": 1.23,
+      "p90": 1.85,
+      "max": 2.22
+    }
+  },
+  "availability": {
+    "01.06.2023": {
+      "missing": 31,
+      "no stem axis found (instance code)": 24
+    },
+    "21.06.2023": {
+      "present": 23,
+      "no stem axis found (instance code)": 31,
+      "not visible (covered by canopy)": 1
+    },
+    "29.06.2023": {
+      "present": 19,
+      "no stem axis found (instance code)": 28,
+      "present (stem hidden)": 5,
+      "not visible (covered by canopy)": 2,
+      "missing": 1
+    },
+    "05.07.2023": {
+      "present": 18,
+      "no stem axis found (instance code)": 28,
+      "not visible (covered by canopy)": 5,
+      "missing": 3,
+      "present (stem hidden)": 1
+    },
+    "11.07.2023": {
+      "present": 17,
+      "no stem axis found (instance code)": 21,
+      "not visible (covered by canopy)": 12,
+      "missing": 3,
+      "present (stem hidden)": 2
+    }
+  },
+  "config": {
+    "alignment": {
+      "cell": 0.01,
+      "base_hag": [
+        0.03,
+        0.15
+      ],
+      "section_len": 1.5,
+      "max_shift": 0.3,
+      "min_quality": 1.15,
+      "agree_tol": 0.03,
+      "drift_min": 0.015,
+      "relief_sigma": 0.15,
+      "min_base_points_per_m": 2000.0
+    },
+    "stems": {
+      "cell": 0.005,
+      "base_hag": [
+        0.02,
+        0.15
+      ],
+      "smooth_cells": 1.5,
+      "peak_window": 0.025,
+      "min_peak_rel": 0.04,
+      "col_radius": 0.015,
+      "col_bin": 0.01,
+      "col_top": 0.12,
+      "col_min_top": 0.04,
+      "min_plant_height": 0.05,
+      "col_min_pts": 3,
+      "col_min_frac": 0.7,
+      "col_max_spread": 0.012,
+      "col_max_lean": 0.6,
+      "max_hidden_base": 0.15,
+      "tall_top": 0.3,
+      "tall_top_frac": 0.6,
+      "tall_min_frac": 0.6,
+      "min_stem_dist": 0.025,
+      "blob_voxel": 0.01,
+      "blob_keep_hag": 0.1,
+      "row_max_offset": 0.1,
+      "pool_tol": 0.03,
+      "min_dates_seen": 2,
+      "group_gap": 0.12
+    },
+    "instances": {
+      "method": "plant_instance_fadly (Nov2026)",
+      "labels": "accepted",
+      "match_max_dist": 0.09,
+      "height_scale": 1.0,
+      "graph_voxel": null,
+      "seed_search": 0.03,
+      "hidden_min_points": 200,
+      "hidden_low": 0.2,
+      "hidden_max_low": 20
+    },
+    "reference_date": "230629",
+    "instance_method": "fadly_nov2026"
+  },
+  "zoom_window_m": [
+    -0.85,
+    0.85
+  ],
+  "layer_section": {
+    "date": "230705",
+    "section": 2,
+    "s0": 1.537990872050901,
+    "s1": 3.075981744101802,
+    "records": {
+      "stem_base": {
+        "s0": 1.54,
+        "s1": 3.08,
+        "s_mid": -1.5199625755014672,
+        "layer": "stem_base",
+        "dx": 0.017359335464452244,
+        "dy": 0.10078606592258979,
+        "quality": 1.6385808276301328,
+        "used": true
+      },
+      "soil_relief": {
+        "s0": 1.54,
+        "s1": 3.08,
+        "s_mid": -1.5199625755014672,
+        "layer": "soil_relief",
+        "dx": 0.02304990560351058,
+        "dy": 0.09900665911574322,
+        "quality": 3.1267148008051446,
+        "used": true
+      }
+    }
+  },
+  "refine_0601": {
+    "n_stems": 39,
+    "n_match_reported": 12,
+    "n_match_recomputed": 12,
+    "shift_reported_cm": [
+      -6.3,
+      -23.2
+    ],
+    "shift_recomputed_cm": [
+      -6.3,
+      -23.2
+    ]
+  },
+  "same_plant": {
+    "plant": "plant_cluster_01_plant_instance_01",
+    "dates": [
+      "21.06.",
+      "29.06.",
+      "05.07.",
+      "11.07."
+    ],
+    "base_spread_own_cm": 6.2,
+    "base_spread_ref_cm": 0.0,
+    "base_to_register_ref_cm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

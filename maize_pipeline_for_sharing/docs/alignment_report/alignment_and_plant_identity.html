@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Nov2026 pipeline: aligning the dates and keeping plant identity</title>
+<style>
+:root { --ink:#1b2430; --muted:#5d6b7a; --line:#c9d1da; --accent:#2d5bd7; --accent-soft:#e3eafb; --warn:#b4541a; --warn-soft:#fbeee6;
+  --display:Georgia,"Times New Roman",serif; --body:"Helvetica Neue",Helvetica,Arial,sans-serif; --mono:Menlo,"Courier New",monospace; }
+@page { size:A4; margin:15mm 14mm 16mm 14mm; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); font:10pt/1.45 var(--body); background:#fff; }
+main { max-width:182mm; margin:0 auto; }
+h1,h2,h3 { font-family:var(--display); font-weight:600; margin:0; }
+h1 { font-size:21pt; line-height:1.2; margin-bottom:4pt; }
+h2 { font-size:14pt; margin:16pt 0 6pt; padding-top:4pt; border-top:1px solid var(--line); break-after:avoid; }
+h3 { font-size:11pt; margin:10pt 0 4pt; break-after:avoid; }
+p { margin:0 0 6pt; } ul,ol { margin:0 0 6pt; padding-left:16pt; } li { margin-bottom:2pt; }
+.lead { color:var(--muted); font-size:10.5pt; }
+.meta { color:var(--muted); font-size:8.5pt; margin-bottom:10pt; }
+.answer { background:var(--accent-soft); border-left:4px solid var(--accent); padding:8pt 10pt; margin:8pt 0 10pt; break-inside:avoid; }
+.answer p:last-child, .note p:last-child { margin-bottom:0; }
+.note { background:var(--warn-soft); border-left:4px solid var(--warn); padding:7pt 10pt; margin:6pt 0 10pt; break-inside:avoid; }
+figure { margin:8pt 0 12pt; break-inside:avoid; }
+figure img { width:100%; display:block; border:1px solid var(--line); border-radius:4px; }
+figcaption { color:var(--muted); font-size:8.6pt; margin-top:4pt; }
+figcaption b { color:var(--ink); }
+table { border-collapse:collapse; width:100%; font-size:8.6pt; margin:4pt 0 10pt; break-inside:avoid; }
+th,td { text-align:left; vertical-align:top; padding:3.5pt 6pt; border-bottom:1px solid var(--line); }
+th { color:var(--muted); font-weight:600; border-bottom:1.5px solid var(--ink); }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+caption { caption-side:top; text-align:left; font-size:8.6pt; color:var(--muted); padding-bottom:3pt; }
+caption b { color:var(--ink); }
+code { font-family:var(--mono); font-size:8.2pt; background:#f3f5f7; padding:0 2pt; border-radius:2px; }
+.toc { columns:2; font-size:9pt; margin:6pt 0 4pt; }
+.toc li { break-inside:avoid; }
+.break { break-before:page; }
+.small { font-size:8.6pt; color:var(--muted); }
+</style></head>
+<body><main>
+
+<h1>Aligning the dates and keeping plant identity</h1>
+<p class="lead">How the Nov2026 maize pipeline links the five scan dates (01.06. – 11.07.2023), and in which order alignment, plant clusters and plant instances happen.</p>
+<p class="meta">Pipeline: <code>Nov2026_entire_pipeline</code> (branch <code>FullPipeline_with_FadlyCode</code>). Numbers and figures come from run
+<code>run_20261114_1513_230601_230621_230629_230705_230711</code> (all 5 dates, reference date 29.06., plant instances from the Fadly code).
+Code read: <code>pipeline/runner.py</code>, <code>align.py</code>, <code>stems.py</code>, <code>instances_fadly.py</code>, <code>tracking.py</code>. Written 24.11.2026.</p>
+
+<div class="answer">
+<p><b>Short answer.</b> The dates are aligned <b>before</b> both plant clustering and plant instance separation, not after.
+Stage 3 moves each date's whole scan onto 29.06. using things that do not change as plants grow: the soil relief and the
+stem-base layer. Stage 4 then pools the stems of all dates in these reference coordinates into one <b>plant register</b>.
+A plant gets its name (plant_cluster_NN_plant_instance_MM) once, there. Stage 5 moves the register back into each date and
+separates that date's points around it. Separated plant clouds are <b>never</b> matched across dates afterwards: a plant has
+the same name on every date because it was seeded from the same register entry.</p>
+</div>
+
+<ol class="toc">
+<li>Two kinds of coordinates</li>
+<li>Why the dates must be aligned</li>
+<li>Stage 3: how the alignment is found</li>
+<li>The weak date: 01.06. corrected from stems</li>
+<li>Stage 4: plant register and plant clusters</li>
+<li>Stage 5: from the register back into each date</li>
+<li>Result: one plant, one name on every date</li>
+<li>What this design does not do, and findings</li>
+<li>Where to find everything</li>
+</ol>
+
+<h2>1. Two kinds of coordinates</h2>
+<p>Every date is loaded relative to a fixed project origin (<code>PROJECT_ORIGIN</code> = 357659, 5610170, 222 m UTM) so that
+float32 keeps millimetre detail. After that, two coordinate systems are used:</p>
+<ul>
+<li><b>Own coordinates of a date</b>: where the scanner's GNSS put that date. Soil separation, stem finding, plant instance
+separation, plant structure and traits all work here, and the plant clouds in <code>03_plants/</code> are saved here.</li>
+<li><b>Reference coordinates</b>: the own coordinates of 29.06. The alignment of a date maps its own coordinates into these:
+<code>x_ref = x + dx</code>, <code>y_ref = y + dy</code>, <code>z_ref = z + dz</code> (<code>Alignment.apply</code>). A linear
+drift of dx, dy along the row is possible but was not needed in this run. The register, the cluster names and the
+"Compare dates" view in the app use these coordinates.</li>
+</ul>
+<figure><img src="figures/fig01_flow.png" alt="Flow: stages per date in own coordinates on the left, alignment and plant register in reference coordinates on the right">
+<figcaption><b>Figure 1.</b> Which stage works in which coordinates. Blue arrows carry positions between the two: stems go into
+the reference coordinates (stage 4), the register comes back into each date (stage 5). Tracking (stages 7–8) only joins
+table rows by plant name.</figcaption></figure>
+
+<h2>2. Why the dates must be aligned</h2>
+<p>The scans were geo-referenced independently each day, and the GNSS error moves a whole scan by several centimetres. Plants
+grow, bend and close the canopy, so the plant points themselves are a poor guide. Without alignment the same stem would sit
+3–10 cm (01.06.: ~25 cm) away on another date, which is larger than the 2.5–5 cm spacing of stems inside a plant cluster.
+Every cross-date step after this depends on that offset being removed.</p>
+<figure><img src="figures/fig02_offset_before_after.png" alt="05.07. stem bases against 29.06. before and after the shift">
+<figcaption><b>Figure 2.</b> A 1.7 m stretch of the row seen from above. Top: 05.07. as scanned; its stem bases (yellow)
+sit about 10 cm along the row from the same stems on 29.06. (green). Bottom: after the shift found in stage 3 the stem
+bases and stems lie on top of each other.</figcaption></figure>
+
+<table><caption><b>Table 1.</b> Shift used for each date (from <code>alignment/alignment.json</code>), mapping the date onto 29.06.</caption>
+<tr><th>Date</th><th class="n">dx (cm)</th><th class="n">dy (cm)</th><th class="n">dz (cm)</th><th>Evidence</th><th>Confidence</th><th class="n">Scatter of agreeing sections</th></tr>
+<tr><td>01.06.</td><td class="n">+0.7</td><td class="n">+2.8</td><td class="n">−3.9</td><td>stage 3: 1 usable section (stem-base layer); corrected in stage 4 by matching 12 of 39 stems to 21.06.</td><td>medium (was low)</td><td class="n">–</td></tr>
+<tr><td>21.06.</td><td class="n">+0.2</td><td class="n">+2.9</td><td class="n">+1.3</td><td>soil relief + stem-base layer, 9 of 9 section matches agree</td><td>high</td><td class="n">0.9 cm</td></tr>
+<tr><td>29.06.</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td>reference date</td><td>–</td><td class="n">–</td></tr>
+<tr><td>05.07.</td><td class="n">+3.6</td><td class="n">+10.1</td><td class="n">+2.4</td><td>soil relief + stem-base layer, 7 of 7 agree</td><td>medium</td><td class="n">1.2 cm</td></tr>
+<tr><td>11.07.</td><td class="n">+4.3</td><td class="n">+3.4</td><td class="n">−1.5</td><td>soil relief + stem-base layer, 7 of 9 agree</td><td>high</td><td class="n">0.8 cm</td></tr>
+</table>
+
+<h2 class="break">3. Stage 3: how the alignment is found</h2>
+<p>Stage 3 runs right after soil separation, once per date, from the reference date outwards (29.06., then 21.06. and
+05.07., then 01.06. and 11.07.). For each date it compares two maps with the same maps of 29.06.:</p>
+<ol>
+<li><b>Stem-base layer</b>: the number of plant points 3–15 cm above the ground in every 1 cm cell (log scale, lightly
+smoothed). Stem bases stay where they are while the plant grows above them. If a date has fewer than 2000 such points per
+metre of row (seedlings), this layer is skipped.</li>
+<li><b>Soil relief</b>: the 1 cm ground raster minus its 15 cm smoothed version, clipped to ±3 cm. This keeps clods,
+holes and wheel marks and removes the slope of the field. It is built from the 1 cm soil raster on purpose: the 3 cm
+ground model's cell edges form a regular grid that the matching locked onto in an earlier version.</li>
+</ol>
+<figure><img src="figures/fig03_alignment_layers.png" alt="Stem-base layer and soil relief of 29.06. and 05.07. for one section">
+<figcaption><b>Figure 3.</b> The two maps for the second 1.5 m section of the row. The same clods and hollows are clearly
+visible on both dates; on 05.07. they sit about 10 cm lower in the picture (further back along the row).</figcaption></figure>
+
+<p>The row is cut into sections of 1.5 m along its length (5 sections here). For each section and each map,
+<b>phase correlation</b> (a Fourier-transform method) scores every possible shift up to 30 cm and returns the best one,
+with sub-centimetre refinement. Its <b>quality</b> is the height of the best peak divided by the best value more than 3 cells
+away. Then <code>combine_sections</code>:</p>
+<ul>
+<li>drops matches with quality below 1.15;</li>
+<li>takes the shift that the most other matches agree with (within 3 cm, weighted by quality), and averages the agreeing ones;</li>
+<li>fits a straight-line drift along the row only if at least 3 sections over at least 3 m agree and the drift changes the shift by 1.5 cm or more (not the case in this run);</li>
+<li>sets confidence: <b>high</b> if at least 3 sections agree with a scatter of at most 1.2 cm, <b>medium</b> if at least 2 sections agree, otherwise <b>low</b>.</li>
+</ul>
+<p>The height offset dz is the median difference between the two ground models over cells seen on both dates, after the XY
+shift. If a date comes out low and its neighbour towards 29.06. is already aligned, the runner also tries aligning it to that
+neighbour and chaining the two shifts. In this run that path was not taken.</p>
+<figure><img src="figures/fig04_phase_correlation.png" alt="Phase correlation surfaces and overlays before and after the shift">
+<figcaption><b>Figure 4.</b> Left: the correlation surface for every shift between −30 and +30 cm. Both maps show one bright
+peak at about +2 / +10 cm; the soil relief peak is sharper (quality 3.1 vs 1.6). Right: stem-base maps of both dates
+overlaid. White means both dates have stem bases there; after the shift many more cells are white.</figcaption></figure>
+<figure><img src="figures/fig05_section_shifts.png" alt="Shift found in every section for four dates">
+<figcaption><b>Figure 5.</b> The shift found in every section (left: across the row, right: along it). Filled markers were
+used, hollow ones were rejected (weak peak, or more than 3 cm from the consensus). On 21.06., 05.07. and 11.07. the used
+sections agree to about 1 cm and no drift along the row is visible, so one shift per date is enough. On 01.06. only one
+section was usable; the dashed line is that stage-3 result and the solid line the corrected shift (see part 4 of this report).</figcaption></figure>
+
+<table><caption><b>Table 2.</b> Alignment settings (<code>AlignConfig</code>, as used in this run).</caption>
+<tr><th>Setting</th><th class="n">Value</th><th>Meaning</th></tr>
+<tr><td><code>cell</code></td><td class="n">1 cm</td><td>cell size of both maps</td></tr>
+<tr><td><code>base_hag</code></td><td class="n">3–15 cm</td><td>height band of the stem-base layer</td></tr>
+<tr><td><code>section_len</code></td><td class="n">1.5 m</td><td>length of one matched section</td></tr>
+<tr><td><code>max_shift</code></td><td class="n">30 cm</td><td>largest shift searched</td></tr>
+<tr><td><code>min_quality</code></td><td class="n">1.15</td><td>peak / second peak needed to use a section</td></tr>
+<tr><td><code>agree_tol</code></td><td class="n">3 cm</td><td>sections within this of the consensus count as agreeing</td></tr>
+<tr><td><code>drift_min</code></td><td class="n">1.5 cm</td><td>smallest along-row drift that is modelled</td></tr>
+<tr><td><code>relief_sigma</code></td><td class="n">15 cm</td><td>smoothing removed from the ground to get the relief</td></tr>
+<tr><td><code>min_base_points_per_m</code></td><td class="n">2000</td><td>below this, the stem-base layer is not used</td></tr>
+</table>
+
+<h2>4. The weak date: 01.06. corrected from stems</h2>
+<p>On 01.06. the plants are seedlings with very few points in the stem-base band, and the soil relief did not give a clear
+match, so stage 3 found only one usable section and returned a shift of +7.0 / +26.0 cm with low confidence. Stage 4 detects this and corrects it before any stem is
+pooled. It computes the difference between every 01.06. stem and every 21.06. stem within 25 cm, finds the difference shared by
+the most pairs (2 cm tolerance), and accepts it if at least max(5, 30 %) of the stems agree
+(<code>stems.stem_vote_shift</code>). Here 12 of 39 stems agree on −6.3 / −23.2 cm, so the shift becomes +0.7 / +2.8 cm and
+the confidence medium. Recomputing the vote from the saved stems gives the same 12 stems and the same shift.</p>
+<figure><img src="figures/fig06_0601_stem_refinement.png" alt="01.06. stems before and after the stem vote">
+<figcaption><b>Figure 6.</b> (a) After stage 3, none of the 39 seedling stems is within 2 cm of a 21.06. stem.
+(b) Each 01.06.–21.06. stem pair gives one difference; the blue cluster is where 12 stems agree. (c) After this correction,
+those 12 stems sit on 21.06. stems. The across-row axis is stretched for readability.</figcaption></figure>
+
+<h2 class="break">5. Stage 4: plant register and plant clusters</h2>
+<p>Stage 4 is where plant identity is created. It runs once for all dates, after stage 3:</p>
+<ol>
+<li><b>Stems per date</b> (own coordinates): density peaks of plant points 2–15 cm above ground; a peak is a stem only if
+a thin column of points rises from it (column test). Blobs without a stem that stay below 10 cm are removed as clods or weeds.</li>
+<li><b>Into reference coordinates</b>: every stem position is shifted with the date's alignment (<code>x_aligned</code> in
+<code>stems.csv</code>). For 01.06. this happens after the stem correction of section 4.</li>
+<li><b>Guided search</b>: where 29.06. has a stem but this date found none within 3 cm (closed canopy hides stem bases),
+the column test is repeated at the 29.06. position, moved into this date, with looser limits. Evidence in this date's points is
+still required.</li>
+<li><b>Row centre line</b> from the 29.06. stems; stems more than 10 cm off the line (weeds, leaf tips touching the soil)
+are not used.</li>
+<li><b>Pooling</b>: the on-row stems of all dates are clustered (average linkage, 3 cm). A cluster with stems from
+<b>at least 2 dates</b> becomes one register plant, at the mean position of its stems.</li>
+<li><b>Plant clusters</b>: register plants are ordered along the row and split wherever neighbours are 12 cm or more apart.
+Clusters are numbered from the south end; plant instances inside a cluster from left to right looking north.</li>
+</ol>
+<table><caption><b>Table 3.</b> Stems per date (<code>02_stems_groups/stems_summary.json</code>).</caption>
+<tr><th>Date</th><th class="n">Density peaks</th><th class="n">Stems found (column test)</th><th class="n">Recovered by guided search</th><th class="n">All stems</th><th class="n">Off the row</th><th class="n">In a register plant</th></tr>
+<tr><td>01.06.</td><td class="n">176</td><td class="n">39</td><td class="n">5</td><td class="n">44</td><td class="n">5</td><td class="n">21</td></tr>
+<tr><td>21.06.</td><td class="n">763</td><td class="n">104</td><td class="n">26</td><td class="n">130</td><td class="n">64</td><td class="n">53</td></tr>
+<tr><td>29.06.</td><td class="n">600</td><td class="n">90</td><td class="n">0</td><td class="n">90</td><td class="n">40</td><td class="n">45</td></tr>
+<tr><td>05.07.</td><td class="n">461</td><td class="n">66</td><td class="n">16</td><td class="n">82</td><td class="n">30</td><td class="n">43</td></tr>
+<tr><td>11.07.</td><td class="n">410</td><td class="n">61</td><td class="n">16</td><td class="n">77</td><td class="n">28</td><td class="n">34</td></tr>
+</table>
+<p>Result: <b>55 register plants in 19 plant clusters</b>. 24 plants were seen on 2 dates, 7 on 3, 11 on 4 and 13 on all 5.
+Cluster sizes: 1 cluster with 1 plant, 9 with 2, 3 with 3, 3 with 4 and 3 with 5.</p>
+<figure><img src="figures/fig07_register_and_clusters.png" alt="Register plants and plant clusters along the whole row, and a zoom with stems of all dates">
+<figcaption><b>Figure 7.</b> (a) The whole row: every dot is a register plant, its shade the number of dates on which its
+stem was found; bands are plant clusters. (b) Zoom: stems of all five dates after alignment. Stems of one plant from
+different dates fall inside the same 3 cm circle. Grey crosses are on-row stems found on one date only; they do not become plants.</figcaption></figure>
+
+<h2 class="break">6. Stage 5: from the register back into each date</h2>
+<p>Plant instance separation works on each date's own points, so the register positions are moved back with the inverse of
+that date's shift (<code>runner.stage5_6</code>: <code>xy_date = xy_ref − (apply(xy_ref) − xy_ref)</code>). These positions,
+in register order, are the seeds of the plants on that date.</p>
+<figure><img src="figures/fig08_register_into_date.png" alt="Register positions moved into 05.07.">
+<figcaption><b>Figure 8.</b> 05.07.: grey circles are register positions in reference coordinates; black crosses are the
+same positions moved into 05.07. The crosses sit on the 05.07. stem bases, the circles do not.</figcaption></figure>
+
+<p>With <code>instance_method = fadly_nov2026</code> (this run), the Fadly code first proposes candidate stem axes on its
+own, from its ExtraTrees stem/leaf labels. Its manual review step (typing a plant_id into a CSV) is replaced by an automatic one
+(<code>instances_fadly._match</code>): candidate axes and register plants of that date are matched one-to-one by
+optimal assignment, at most 9 cm apart. A matched axis is given that register plant's number; unmatched axes are left blank,
+which the Fadly code treats as rejected. Points are then assigned to the confirmed axes, so every separated plant already
+carries its register name.</p>
+<figure><img src="figures/fig09_fadly_matching.png" alt="Fadly candidate axes matched to register plants">
+<figcaption><b>Figure 9.</b> (a) 05.07.: Fadly axes (triangles) matched to register plants (crosses); many register plants
+here get no axis. (b) All dates: matched axes lie 1.1–1.5 cm (median) from the register position, at most 6.4 cm. The Fadly
+axes are found without using the register, so this distance is an independent check of alignment and register.</figcaption></figure>
+
+<table><caption><b>Table 4.</b> Fadly candidate axes and the automatic review (<code>03_plants/instances_fadly/summary.json</code>).</caption>
+<tr><th>Date</th><th class="n">Candidate axes</th><th class="n">Matched to a register plant</th><th class="n">Not matched</th><th class="n">Median distance</th><th class="n">Max distance</th><th class="n">Points assigned</th></tr>
+<tr><td>01.06.</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">–</td><td class="n">–</td><td class="n">0 %</td></tr>
+<tr><td>21.06.</td><td class="n">23</td><td class="n">23</td><td class="n">0</td><td class="n">1.2 cm</td><td class="n">2.2 cm</td><td class="n">72 %</td></tr>
+<tr><td>29.06.</td><td class="n">24</td><td class="n">24</td><td class="n">0</td><td class="n">1.1 cm</td><td class="n">6.4 cm</td><td class="n">80 %</td></tr>
+<tr><td>05.07.</td><td class="n">19</td><td class="n">19</td><td class="n">0</td><td class="n">1.3 cm</td><td class="n">3.0 cm</td><td class="n">65 %</td></tr>
+<tr><td>11.07.</td><td class="n">21</td><td class="n">19</td><td class="n">2</td><td class="n">1.5 cm</td><td class="n">5.1 cm</td><td class="n">53 %</td></tr>
+</table>
+<p class="small">With the original geometry separation (<code>instance_method</code> = own), the same register positions are
+used as seeds directly: stems are followed upward from them and the points are shared out by graph distance. The identity logic is
+the same.</p>
+
+<h2 class="break">7. Result: one plant, one name on every date</h2>
+<p>Because every date is seeded from the same register, a plant's name means the same physical plant on every date.
+Figure 10 shows one plant instance drawn in reference coordinates on the four dates on which it was separated. Its stem base
+stays on the register position while the plant grows from 0.25 m to about 0.7 m.</p>
+<figure><img src="figures/fig10_same_plant_over_time.png" alt="plant_cluster_01_plant_instance_01 on four dates">
+<figcaption><b>Figure 10.</b> plant_cluster_01_plant_instance_01 on 21.06., 29.06., 05.07. and 11.07. (top: from above,
+bottom: from the side). In their own coordinates, the stem bases of these four dates lie up to 6.2 cm from their mean position, because of the GNSS
+offsets in Table 1. In reference coordinates they coincide (by construction, since every date is seeded from the register).</figcaption></figure>
+
+<table><caption><b>Table 5.</b> How tightly a plant's stems agree across dates after alignment: distance of each named stem to
+its register position, in reference coordinates. The register position is the mean of these stems, so this measures their
+spread, not absolute accuracy.</caption>
+<tr><th>Date</th><th class="n">Named stems</th><th class="n">Median</th><th class="n">90 %</th><th class="n">Max</th></tr>
+<tr><td>01.06.</td><td class="n">21</td><td class="n">0.9 cm</td><td class="n">1.3 cm</td><td class="n">1.9 cm</td></tr>
+<tr><td>21.06.</td><td class="n">53</td><td class="n">0.8 cm</td><td class="n">1.4 cm</td><td class="n">2.4 cm</td></tr>
+<tr><td>29.06.</td><td class="n">45</td><td class="n">0.9 cm</td><td class="n">1.6 cm</td><td class="n">2.2 cm</td></tr>
+<tr><td>05.07.</td><td class="n">43</td><td class="n">0.9 cm</td><td class="n">1.9 cm</td><td class="n">2.4 cm</td></tr>
+<tr><td>11.07.</td><td class="n">34</td><td class="n">1.2 cm</td><td class="n">1.9 cm</td><td class="n">2.2 cm</td></tr>
+</table>
+
+<p>Tracking (stage 7) then only joins rows by plant name. <code>tracking/availability.csv</code> says, for every register plant
+and date, whether it was found:</p>
+<figure><img src="figures/fig11_availability.png" alt="Status of every register plant on every date">
+<figcaption><b>Figure 11.</b> Status of the 55 register plants on the five dates. Orange ("no stem axis found") means the
+register plant exists but the Fadly code proposed no stem axis for it on that date; grey means the plant's position is
+covered by canopy; red means nothing plant-like was found at the position.</figcaption></figure>
+
+<h2>8. What this design does not do, and findings</h2>
+<div class="note"><p><b>Finding: the alignment table in the report and the app is out of date for 01.06.</b>
+<code>alignment/alignment_summary.csv</code> is written at the end of stage 3 (<code>runner.py</code>, line 232), before stage 4
+corrects 01.06. It therefore shows +7.0 / +26.0 cm, confidence low, while the pipeline actually uses +0.7 / +2.8 cm, medium
+(<code>alignment.json</code>, saved again after stage 4). <code>report.html</code> (<code>report.py</code>) and the step
+viewer in the app (<code>ui/step_viewer.py</code>) read the CSV, so both show the stale values. No result is affected, only
+what is displayed. Fix: write the CSV again after stage 4, or build it from <code>alignment.json</code>.</p></div>
+<ul>
+<li><b>Translation only.</b> Each date gets dx, dy (optionally a straight-line drift along the row) and one dz. There is no
+rotation, scale or tilt. With the used sections agreeing to 0.8–1.2 cm on this 7.8 m row, that is enough here; a longer or
+curved plot may need more.</li>
+<li><b>A plant must be found on at least 2 dates.</b> A stem found on only one date never becomes a register plant, so its
+points cannot be separated or tracked on any date. In an earlier ground-truth check of 21.06. (3 Nov 2026), RL_plant01 was lost this way (its stem was
+visible only on 05.07.).</li>
+<li><b>Plant clouds stay in their own coordinates.</b> Files in <code>03_plants/</code> and traits are in each date's own
+coordinates. To overlay a plant across dates, apply <code>alignment.json</code>, as the "Compare dates" view does. The
+<code>base_x/base_y</code> in the traits is the register seed moved into that date, not a measured stem position.</li>
+<li><b>No check after separation.</b> Nothing compares a separated plant with the same plant on another date. The only check is
+the plausibility flag in tracking (height dropping by more than 20 % marks the separation on that date as doubtful).</li>
+<li><b>Few Fadly axes per date.</b> The alignment is accurate (Figure 9b), but the Fadly code proposes axes for only 19–24 of the 55
+register plants per date (1 on 01.06.). The other register plants get "no stem axis found (instance code)": 132 of the 275
+plant-date cells. This is a limit of the instance code on this data, not of the alignment.</li>
+<li><b>Model version in this run.</b> The Fadly ExtraTrees model was saved with scikit-learn 1.7.2 but loaded with 1.8.0
+here (<code>summary.json</code>: <code>model_note</code>). The package pins 1.7.2; predictions may differ slightly.</li>
+</ul>
+
+<h2>9. Where to find everything</h2>
+<table><caption><b>Table 6.</b> Files of a run (<code>outputs/&lt;run&gt;/</code>) and code.</caption>
+<tr><th>What</th><th>File</th></tr>
+<tr><td>Shift per date (what the pipeline uses)</td><td><code>alignment/alignment.json</code></td></tr>
+<tr><td>Shift table for display (stale for 01.06., see section 8)</td><td><code>alignment/alignment_summary.csv</code></td></tr>
+<tr><td>Pipeline's own check figure per date</td><td><code>alignment/align_&lt;date&gt;.png</code> (appendix)</td></tr>
+<tr><td>Stems per date, own and aligned position, plant name</td><td><code>&lt;date&gt;/02_stems_groups/stems.csv</code>, <code>stems_check.png</code></td></tr>
+<tr><td>Register (name, cluster, position, dates seen)</td><td><code>tracking/plant_register.csv</code></td></tr>
+<tr><td>Plant clusters</td><td><code>groups_reference.csv</code></td></tr>
+<tr><td>Automatic review of Fadly axes</td><td><code>&lt;date&gt;/03_plants/instances_fadly/stem_axes_auto_review.csv</code></td></tr>
+<tr><td>Status per plant and date</td><td><code>tracking/availability.csv</code></td></tr>
+<tr><td>Code: stage order, register into date</td><td><code>pipeline/runner.py</code> (stage 3: line 132, stage 4: line 338, stage 5: line 275)</td></tr>
+<tr><td>Code: alignment</td><td><code>pipeline/align.py</code></td></tr>
+<tr><td>Code: stems, guided search, stem vote, clusters</td><td><code>pipeline/stems.py</code></td></tr>
+<tr><td>Code: Fadly connector and automatic review</td><td><code>pipeline/instances_fadly.py</code></td></tr>
+<tr><td>Figures of this report (rebuild with any run)</td><td><code>docs/alignment_report/make_figures.py</code></td></tr>
+</table>
+
+<h2 class="break">Appendix: the pipeline's own alignment check (05.07.)</h2>
+<figure><img src="../../outputs/run_20261114_1513_230601_230621_230629_230705_230711/alignment/align_230705.png" alt="Pipeline alignment figure for 05.07.">
+<figcaption><b>Figure A1.</b> <code>alignment/align_230705.png</code> as written by the pipeline: stem-base layer of 29.06.
+(magenta) and 05.07. (green) before and after the shift for the whole row, a 60 cm zoom, and the shift found in each section with
+its quality.</figcaption></figure>
+
+</main></body></html>

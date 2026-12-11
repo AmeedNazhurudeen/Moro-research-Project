@@ -1,0 +1,13 @@
+numpy==2.4.4
+scipy==1.17.1
+scikit-learn==1.7.2
+joblib
+pandas==3.0.2
+matplotlib==3.10.9
+networkx==3.6.1
+laspy==2.7.0
+open3d==0.19.0
+pyvista==0.48.4
+vtk==9.6.2
+cloth_simulation_filter==1.1.7
+pillow
