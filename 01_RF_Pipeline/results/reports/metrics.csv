@@ -1,0 +1,2 @@
+algorithm,scales,n_features,n_estimators,max_depth,min_samples_leaf,max_features,smoothing,split_acc,split_stem_iou,split_leaf_iou,split_miou,loso_acc,loso_stem_iou,loso_miou
+RandomForest,"(20, 50, 100)",46,500,20,4,log2,soft_k96,0.9764,0.858,0.9724,0.9152,0.9467,0.7015,0.8197

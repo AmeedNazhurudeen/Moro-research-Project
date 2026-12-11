@@ -1,0 +1,184 @@
+{
+ "scores": {
+  "plain (B4: no time memory)": {
+   "P2": {
+    "mean_iou": 0.911,
+    "found": 10,
+    "merged": 0,
+    "split": 0
+   },
+   "P3": {
+    "mean_iou": 0.851,
+    "found": 9,
+    "merged": 1,
+    "split": 0
+   },
+   "P4": {
+    "mean_iou": 0.817,
+    "found": 11,
+    "merged": 1,
+    "split": 4
+   },
+   "P5": {
+    "mean_iou": 0.764,
+    "found": 9,
+    "merged": 2,
+    "split": 1
+   }
+  },
+  "LeafMemory default (cap n+3)": {
+   "P2": {
+    "mean_iou": 0.911,
+    "found": 10,
+    "merged": 0,
+    "split": 0
+   },
+   "P3": {
+    "mean_iou": 0.854,
+    "found": 9,
+    "merged": 1,
+    "split": 0
+   },
+   "P4": {
+    "mean_iou": 0.78,
+    "found": 11,
+    "merged": 1,
+    "split": 2
+   },
+   "P5": {
+    "mean_iou": 0.707,
+    "found": 8,
+    "merged": 3,
+    "split": 0
+   }
+  },
+  "ablation: prior only (no cap)": {
+   "P2": {
+    "mean_iou": 0.911,
+    "found": 10,
+    "merged": 0,
+    "split": 0
+   },
+   "P3": {
+    "mean_iou": 0.851,
+    "found": 9,
+    "merged": 1,
+    "split": 0
+   },
+   "P4": {
+    "mean_iou": 0.817,
+    "found": 11,
+    "merged": 1,
+    "split": 4
+   },
+   "P5": {
+    "mean_iou": 0.757,
+    "found": 9,
+    "merged": 2,
+    "split": 1
+   }
+  },
+  "ablation: cap only (no prior)": {
+   "P2": {
+    "mean_iou": 0.911,
+    "found": 10,
+    "merged": 0,
+    "split": 0
+   },
+   "P3": {
+    "mean_iou": 0.854,
+    "found": 9,
+    "merged": 1,
+    "split": 0
+   },
+   "P4": {
+    "mean_iou": 0.645,
+    "found": 7,
+    "merged": 2,
+    "split": 3
+   },
+   "P5": {
+    "mean_iou": 0.824,
+    "found": 10,
+    "merged": 2,
+    "split": 0
+   }
+  },
+  "exploratory: cap n+5": {
+   "P2": {
+    "mean_iou": 0.911,
+    "found": 10,
+    "merged": 0,
+    "split": 0
+   },
+   "P3": {
+    "mean_iou": 0.854,
+    "found": 9,
+    "merged": 1,
+    "split": 0
+   },
+   "P4": {
+    "mean_iou": 0.884,
+    "found": 12,
+    "merged": 0,
+    "split": 2
+   },
+   "P5": {
+    "mean_iou": 0.796,
+    "found": 9,
+    "merged": 2,
+    "split": 1
+   }
+  },
+  "B1 DBSCAN (eps 1.5 cm)": {
+   "P2": {
+    "mean_iou": 0.538,
+    "found": 7,
+    "merged": 3,
+    "split": 0
+   },
+   "P3": {
+    "mean_iou": 0.62,
+    "found": 6,
+    "merged": 2,
+    "split": 0
+   },
+   "P4": {
+    "mean_iou": 0.215,
+    "found": 2,
+    "merged": 2,
+    "split": 0
+   },
+   "P5": {
+    "mean_iou": 0.59,
+    "found": 6,
+    "merged": 2,
+    "split": 0
+   }
+  }
+ },
+ "temporal": {
+  "matched_leaf_pairs": 213,
+  "share_length_not_shrinking_more_than_10pct": 0.624
+ },
+ "ownership": {
+  "hand_leaves": 50,
+  "owner_differs_nearest_stem_vs_geodesic": 8,
+  "note": "no independent owner ground truth; true_track_id is '?' for the user to fill"
+ },
+ "occlusion": {
+  "n_cases": 36,
+  "found_rate": {
+   "plain": {
+    "0.2": 0.667,
+    "0.35": 0.833,
+    "0.5": 0.75
+   },
+   "memory": {
+    "0.2": 0.583,
+    "0.35": 0.667,
+    "0.5": 0.583
+   }
+  }
+ }
+}

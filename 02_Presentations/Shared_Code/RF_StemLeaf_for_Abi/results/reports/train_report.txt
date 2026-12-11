@@ -1,0 +1,77 @@
+STEM vs LEAF — TRAINING REPORT
+======================================================================
+
+INPUT
+----------------------------------------------------------------------
+  clouds : data/3_ground_removed  (CSF + DTM + kNN + HAG)
+  labels : data/4_labels          (drawn on those same clouds)
+  features: 46 = 14 shape features x scales (20, 50, 100)
+
+TRAINING DATA
+----------------------------------------------------------------------
+  P1      582 pts   stem=0  leaf=582
+  P2   17,491 pts   stem=2,379  leaf=15,112
+  P3   31,419 pts   stem=7,601  leaf=23,818
+  P4   40,096 pts   stem=5,670  leaf=34,426
+  P5   61,564 pts   stem=6,870  leaf=54,694
+  TOTAL                   151,152
+
+HYPERPARAMETERS
+----------------------------------------------------------------------
+  n_estimators        500
+  max_depth           20
+  min_samples_leaf    4
+  max_features        log2
+  class_weight        {0: 3.0, 1: 1.0}
+  smooth_k            96
+  smooth_rounds       2
+  conf_threshold      0.55
+
+RESULT 1 — random 30% hold-out (optimistic)
+----------------------------------------------------------------------
+  accuracy 0.9773   kappa 0.9140
+  IoU stem 0.8647   IoU leaf 0.9734   mIoU 0.9190
+
+  confusion matrix (rows=truth, cols=pred, ['stem', 'leaf']):
+[[ 6588   168]
+ [  863 37727]]
+
+              precision    recall  f1-score   support
+
+        stem     0.8842    0.9751    0.9274      6756
+        leaf     0.9956    0.9776    0.9865     38590
+
+    accuracy                         0.9773     45346
+   macro avg     0.9399    0.9764    0.9570     45346
+weighted avg     0.9790    0.9773    0.9777     45346
+
+
+RESULT 2 — leave-one-stage-out, smoothed (honest)
+----------------------------------------------------------------------
+  hold out P2   stem 0.6555 -> 0.6968   leaf 0.9414   acc 0.9484
+  hold out P3   stem 0.7461 -> 0.7815   leaf 0.9264   acc 0.9417
+  hold out P5   stem 0.5818 -> 0.6329   leaf 0.9419   acc 0.9472
+  MEAN accuracy 0.9458   stem IoU 0.7037   mIoU 0.8201
+
+TOP 20 FEATURES
+----------------------------------------------------------------------
+  col_rel_h             0.1425
+  curvature_k100        0.0645
+  verticality_k20       0.0552
+  anisotropy_k100       0.0491
+  verticality_k100      0.0485
+  verticality_k50       0.0485
+  hag_k20               0.0480
+  hag_k50               0.0472
+  sphericity_k100       0.0468
+  hag_k100              0.0424
+  col_density_ratio     0.0368
+  eigenentropy_k100     0.0350
+  col_zrange            0.0289
+  col_axis_dist         0.0273
+  radial_k20            0.0227
+  z_range_k100          0.0226
+  radial_k50            0.0222
+  radial_k100           0.0209
+  curvature_k50         0.0180
+  z_range_k50           0.0172

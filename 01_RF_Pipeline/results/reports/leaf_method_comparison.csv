@@ -1,0 +1,5 @@
+method,syn_easy_iou,syn_easy_P@0.5,syn_easy_R@0.5,syn_easy_count_mae,syn_easy_merged,syn_hard_iou,syn_hard_P@0.5,syn_hard_R@0.5,syn_hard_count_mae,syn_hard_merged,real_mature,real_leaves_mature_mean,real_count_6_12,real_over12,real_under6,real_offrib,real_split_pairs,real_orphan,real_ARI_stability
+A,0.726,0.689,0.673,1.88,89,0.696,0.673,0.628,1.83,97,26,6.69,0.769,0,6,0.2039,0,0.0047,0.882
+B,0.298,0.24,0.04,6.9,20,0.304,0.266,0.045,6.9,14,26,5.65,0.423,0,15,0.3608,0,0.0091,0.911
+C,0.731,0.687,0.68,1.83,88,0.702,0.69,0.646,1.77,92,26,7.81,0.885,0,3,0.1766,1,0.013,0.836
+D,0.963,0.997,0.992,0.04,5,0.951,0.995,0.982,0.1,9,26,9.46,0.769,3,3,0.0456,0,0.0416,0.894

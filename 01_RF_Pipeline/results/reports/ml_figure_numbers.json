@@ -1,0 +1,65 @@
+{
+ "plants": {
+  "P2": {
+   "plant": 14,
+   "hand_leaves": 6,
+   "D": {
+    "leaves": 4,
+    "iou": 0.48,
+    "found": 4
+   },
+   "E": {
+    "leaves": 7,
+    "iou": 0.839,
+    "found": 6
+   }
+  },
+  "P5": {
+   "plant": 9,
+   "hand_leaves": 7,
+   "D": {
+    "leaves": 17,
+    "iou": 0.787,
+    "found": 6
+   },
+   "E": {
+    "leaves": 21,
+    "iou": 0.787,
+    "found": 6
+   }
+  }
+ },
+ "removed_hand_leaves": [
+  [
+   "P2",
+   9,
+   249
+  ],
+  [
+   "P2",
+   10,
+   162
+  ],
+  [
+   "P5",
+   3,
+   17
+  ],
+  [
+   "P5",
+   10,
+   72
+  ],
+  [
+   "P5",
+   14,
+   1
+  ],
+  [
+   "P5",
+   17,
+   13172
+  ]
+ ],
+ "n_hand_leaves": 56
+}

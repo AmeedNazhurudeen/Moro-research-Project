@@ -1,0 +1,7 @@
+Hi Abi, this is the stem/leaf identification (Random Forest) code and results.
+Honest result on a growth stage the model never saw: stem IoU 70.4%, overall mIoU 82.0%
+(on a random 30% of points it is 86.5% / 91.9%, but that one is optimistic).
+Start with README.md. Results: results/figures and results/reports. Labelled clouds: results/predictions (open in CloudCompare).
+Code: pipeline/step3_train_predict.py + rfpipe.py. Run: pip install -r requirements.txt; python pipeline/step3_train_predict.py
+
+For the time series use results/labels_per_date/*.csv.gz (x, y, z, label: 0 stem, 1 leaf, 2 unsure), one file per scan date.
