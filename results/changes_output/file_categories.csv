@@ -1,0 +1,84 @@
+file,date,n_stems,n_weak_stem_candidates,n_stemless_plants,n_root_groups,category
+Plant_LR_1,2023-06-01,1,0,0,1,single plant
+Plant_LR_1,2023-06-21,1,0,0,1,single plant
+Plant_LR_1,2023-06-29,1,1,0,2,single plant; 1 weak stem candidate(s); 2 leaf fragment(s) without stem
+Plant_LR_1,2023-07-05,1,1,0,2,single plant; 1 weak stem candidate(s)
+Plant_LR_1,2023-07-11,1,1,0,2,single plant; 1 weak stem candidate(s); 4 leaf fragment(s) without stem
+Plant_LR_2,2023-06-01,1,0,0,1,single plant
+Plant_LR_2,2023-06-21,4,1,0,4,tillers from one root; close stems: tiller or 2nd plant; 1 weak stem candidate(s)
+Plant_LR_2,2023-06-29,2,0,0,2,close stems: tiller or 2nd plant; 1 leaf fragment(s) without stem
+Plant_LR_2,2023-07-05,3,0,0,3,close stems: tiller or 2nd plant; 3 leaf fragment(s) without stem
+Plant_LR_2,2023-07-11,1,0,0,1,single plant; 6 leaf fragment(s) without stem
+Plant_LR_3,2023-06-01,1,0,0,1,single plant
+Plant_LR_3,2023-06-21,1,1,0,2,single plant; 1 weak stem candidate(s); 1 leaf fragment(s) without stem
+Plant_LR_3,2023-06-29,2,0,0,2,2 separate plants; 2 leaf fragment(s) without stem
+Plant_LR_3,2023-07-05,0,0,1,1,single plant; 1 plant(s) without detectable stem; 8 leaf fragment(s) without stem
+Plant_LR_3,2023-07-11,2,0,0,2,2 separate plants; 4 leaf fragment(s) without stem
+Plant_LR_4,2023-06-01,1,0,0,1,single plant
+Plant_LR_4,2023-06-21,3,0,0,3,close stems: tiller or 2nd plant; 2 separate plants; 1 leaf fragment(s) without stem
+Plant_LR_4,2023-06-29,1,1,0,2,single plant; 1 weak stem candidate(s); 1 leaf fragment(s) without stem
+Plant_LR_4,2023-07-05,2,0,0,2,close stems: tiller or 2nd plant; 2 leaf fragment(s) without stem
+Plant_LR_4,2023-07-11,1,0,0,1,single plant; 2 leaf fragment(s) without stem
+Plant_LR_5,2023-06-01,1,0,0,1,single plant
+Plant_LR_5,2023-06-21,1,0,0,1,single plant; 2 leaf fragment(s) without stem
+Plant_LR_5,2023-06-29,2,0,0,2,2 separate plants; 1 leaf fragment(s) without stem
+Plant_LR_5,2023-07-05,1,0,1,2,2 separate plants; 1 plant(s) without detectable stem; 7 leaf fragment(s) without stem
+Plant_LR_5,2023-07-11,0,0,0,0,no stem found; 11 leaf fragment(s) without stem
+Plant_LR_6,2023-06-01,1,0,0,1,single plant
+Plant_LR_6,2023-06-21,2,0,0,2,close stems: tiller or 2nd plant
+Plant_LR_6,2023-06-29,2,0,0,2,close stems: tiller or 2nd plant; 3 leaf fragment(s) without stem
+Plant_LR_6,2023-07-05,1,0,0,1,single plant; 1 leaf fragment(s) without stem
+Plant_LR_6,2023-07-11,3,1,0,4,3 separate plants; 1 weak stem candidate(s)
+Plant_LR_7,2023-06-01,1,0,0,1,single plant
+Plant_LR_7,2023-06-21,2,0,0,2,2 separate plants
+Plant_LR_7,2023-06-29,2,0,0,2,2 separate plants; 1 leaf fragment(s) without stem
+Plant_LR_7,2023-07-05,2,0,0,2,2 separate plants; 2 leaf fragment(s) without stem
+Plant_LR_7,2023-07-11,1,0,0,1,single plant; 5 leaf fragment(s) without stem
+Plant_LR_8,2023-06-01,1,0,0,1,single plant
+Plant_LR_8,2023-06-21,2,0,0,2,close stems: tiller or 2nd plant; 1 leaf fragment(s) without stem
+Plant_LR_8,2023-06-29,0,0,1,1,single plant; 1 plant(s) without detectable stem; 3 leaf fragment(s) without stem
+Plant_LR_8,2023-07-05,1,0,0,1,single plant; 4 leaf fragment(s) without stem
+Plant_LR_8,2023-07-11,0,0,0,0,no stem found; 5 leaf fragment(s) without stem
+Plant_LR_9,2023-06-01,1,0,0,1,single plant
+Plant_LR_9,2023-06-21,2,0,0,2,close stems: tiller or 2nd plant; 2 leaf fragment(s) without stem
+Plant_LR_9,2023-06-29,0,0,0,0,no stem found; 2 leaf fragment(s) without stem
+Plant_LR_9,2023-07-05,1,0,0,1,single plant; 3 leaf fragment(s) without stem
+Plant_LR_9,2023-07-11,1,0,0,1,single plant; 4 leaf fragment(s) without stem
+Plant_LR_10,2023-06-01,1,0,0,1,single plant
+Plant_LR_10,2023-06-21,1,0,0,1,single plant
+Plant_LR_10,2023-06-29,1,0,0,1,single plant; 2 leaf fragment(s) without stem
+Plant_LR_10,2023-07-05,1,0,0,1,single plant; 3 leaf fragment(s) without stem
+Plant_LR_10,2023-07-11,1,0,0,1,single plant; 3 leaf fragment(s) without stem
+Plant_LR_11,2023-06-01,1,0,0,1,single plant
+Plant_LR_11,2023-06-21,0,0,1,1,single plant; 1 plant(s) without detectable stem
+Plant_LR_11,2023-06-29,1,0,0,1,single plant; 1 leaf fragment(s) without stem
+Plant_LR_11,2023-07-05,1,0,0,1,single plant; 1 leaf fragment(s) without stem
+Plant_LR_11,2023-07-11,1,1,0,2,single plant; 1 weak stem candidate(s); 2 leaf fragment(s) without stem
+Plant_LR_12,2023-06-01,1,0,0,1,single plant
+Plant_LR_12,2023-06-21,3,0,0,3,close stems: tiller or 2nd plant; 1 leaf fragment(s) without stem
+Plant_LR_12,2023-06-29,2,0,0,2,close stems: tiller or 2nd plant
+Plant_LR_12,2023-07-05,2,0,0,1,tillers from one root
+Plant_LR_12,2023-07-11,1,0,0,1,single plant; 2 leaf fragment(s) without stem
+Plant_LR_13,2023-06-01,1,0,0,1,single plant
+Plant_LR_13,2023-06-21,1,0,0,1,single plant; 3 leaf fragment(s) without stem
+Plant_LR_13,2023-06-29,1,0,0,1,single plant; 2 leaf fragment(s) without stem
+Plant_LR_13,2023-07-05,0,0,1,1,single plant; 1 plant(s) without detectable stem; 4 leaf fragment(s) without stem
+Plant_LR_13,2023-07-11,1,0,0,1,single plant; 3 leaf fragment(s) without stem
+Plant_LR_14,2023-06-01,1,0,0,1,single plant
+Plant_LR_14,2023-06-21,1,0,0,1,single plant
+Plant_LR_14,2023-06-29,2,0,0,1,tillers from one root
+Plant_LR_14,2023-07-05,1,0,0,1,single plant; 3 leaf fragment(s) without stem
+Plant_LR_14,2023-07-11,1,0,0,1,single plant; 1 leaf fragment(s) without stem
+Plant_LR_15,2023-06-01,1,0,0,1,single plant
+Plant_LR_16,2023-06-01,1,0,0,1,single plant
+Plant_LR_17,2023-06-01,1,0,0,1,single plant
+Plant_LR_18,2023-06-01,1,0,0,1,single plant
+Plant_LR_19,2023-06-01,1,0,0,1,single plant
+Plant_LR_20,2023-06-01,1,0,0,1,single plant
+Plant_LR_21,2023-06-01,1,0,0,1,single plant
+Plant_LR_22,2023-06-01,2,0,0,1,2 separate plants
+Plant_LR_23,2023-06-01,1,0,0,1,single plant
+Plant_LR_24,2023-06-01,1,0,0,1,single plant
+Plant_LR_25,2023-06-01,1,0,0,1,single plant
+Plant_LR_26,2023-06-01,1,0,0,1,single plant
+Plant_LR_27,2023-06-01,1,0,0,1,single plant

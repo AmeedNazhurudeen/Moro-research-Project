@@ -1,0 +1,6 @@
+plant_id,stage_date,days_from_first,status,leaf_no_in_that_date,leaf_length_m,insertion_height_above_base_m,leaf_angle_deg,azimuth_deg,n_points
+Plant_LR_1,2023-06-01,0,detected,1,0.079260,0.012875,85.42,18.7,102
+Plant_LR_1,2023-06-21,20,detected,5,0.045712,0.025600,56.36,10.1,85
+Plant_LR_1,2023-06-29,28,detected,9,0.106802,0.056000,88.64,-46.1,137
+Plant_LR_1,2023-07-05,34,detected,4,0.174867,0.043200,39.78,-41.6,398
+Plant_LR_1,2023-07-11,40,detected,8,0.173147,0.050500,34.92,-52.9,648

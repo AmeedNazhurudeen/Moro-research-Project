@@ -1,0 +1,69 @@
+track_id,date,event,detail
+4,2023-06-21,emerged / first detected,not found on 2023-06-01
+4,2023-06-29,missed detection,stem absent on this date but present before and after
+5,2023-06-29,missed detection,stem absent on this date but present before and after
+6,2023-06-21,emerged / first detected,not found on 2023-06-01
+7,2023-06-21,emerged / first detected,not found on 2023-06-01
+8,2023-07-05,missed detection,stem absent on this date but present before and after
+10,2023-07-11,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29, 2023-07-05"
+11,2023-06-21,emerged / first detected,not found on 2023-06-01
+12,2023-07-05,missed detection,stem absent on this date but present before and after
+13,2023-07-11,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29, 2023-07-05"
+14,2023-07-11,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29, 2023-07-05"
+15,2023-07-05,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29"
+15,2023-07-05,stem not detected,plant present but stem missing on 2023-07-05
+16,2023-07-11,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29, 2023-07-05"
+17,2023-07-11,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29, 2023-07-05"
+18,2023-07-05,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29"
+19,2023-06-21,emerged / first detected,not found on 2023-06-01
+19,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+20,2023-06-29,stem not detected,plant present but stem missing on 2023-06-29
+20,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+21,2023-06-29,emerged / first detected,"not found on 2023-06-01, 2023-06-21"
+21,2023-07-05,stem not detected,plant present but stem missing on 2023-07-05
+21,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+22,2023-06-21,stem not detected,plant present but stem missing on 2023-06-21
+22,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+23,2023-06-21,emerged / first detected,not found on 2023-06-01
+23,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+24,2023-06-21,emerged / first detected,not found on 2023-06-01
+24,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+25,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+26,2023-06-21,emerged / first detected,not found on 2023-06-01
+26,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+27,2023-06-21,emerged / first detected,not found on 2023-06-01
+27,2023-06-29,missed detection,stem absent on this date but present before and after
+27,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+28,2023-07-05,emerged / first detected,"not found on 2023-06-01, 2023-06-21, 2023-06-29"
+28,2023-07-11,lost,last seen 2023-07-05; absent on 2023-07-11
+29,2023-06-21,missed detection,stem absent on this date but present before and after
+29,2023-07-05,lost,"last seen 2023-06-29; absent on 2023-07-05, 2023-07-11"
+30,2023-07-05,lost,"last seen 2023-06-29; absent on 2023-07-05, 2023-07-11"
+31,2023-06-29,emerged / first detected,"not found on 2023-06-01, 2023-06-21"
+31,2023-07-05,lost,"last seen 2023-06-29; absent on 2023-07-05, 2023-07-11"
+32,2023-06-29,emerged / first detected,"not found on 2023-06-01, 2023-06-21"
+32,2023-07-05,lost,"last seen 2023-06-29; absent on 2023-07-05, 2023-07-11"
+33,2023-06-29,lost,"last seen 2023-06-21; absent on 2023-06-29, 2023-07-05, 2023-07-11"
+34,2023-06-21,emerged / first detected,not found on 2023-06-01
+34,2023-06-29,lost,"last seen 2023-06-21; absent on 2023-06-29, 2023-07-05, 2023-07-11"
+35,2023-06-21,emerged / first detected,not found on 2023-06-01
+35,2023-06-29,lost,"last seen 2023-06-21; absent on 2023-06-29, 2023-07-05, 2023-07-11"
+36,2023-06-21,emerged / first detected,not found on 2023-06-01
+36,2023-06-29,lost,"last seen 2023-06-21; absent on 2023-06-29, 2023-07-05, 2023-07-11"
+37,2023-06-29,lost,"last seen 2023-06-21; absent on 2023-06-29, 2023-07-05, 2023-07-11"
+38,2023-06-21,emerged / first detected,not found on 2023-06-01
+38,2023-06-29,lost,"last seen 2023-06-21; absent on 2023-06-29, 2023-07-05, 2023-07-11"
+39,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+40,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+41,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+42,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+43,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+44,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+45,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+46,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+47,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+48,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+49,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+50,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+51,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"
+52,2023-06-21,lost,"last seen 2023-06-01; absent on 2023-06-21, 2023-06-29, 2023-07-05, 2023-07-11"

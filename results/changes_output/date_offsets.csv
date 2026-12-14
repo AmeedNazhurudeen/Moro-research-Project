@@ -1,0 +1,6 @@
+date,offset_x_cm,offset_y_cm,note
+2023-06-01,-4.1,0.5,shift applied to this date's bases before tracking
+2023-06-21,-3.6,1.1,shift applied to this date's bases before tracking
+2023-06-29,-3.5,0.7,shift applied to this date's bases before tracking
+2023-07-05,0.1,6.7,shift applied to this date's bases before tracking
+2023-07-11,0.0,0.0,reference
