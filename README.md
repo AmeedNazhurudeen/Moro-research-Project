@@ -1,225 +1,204 @@
 # 🌽 MoRo · Plant-Scale Phenotyping from 3D Field Point Clouds
 
-**From a robot's laser scan of a maize row to plants, stems, leaves and growth.**
+**From a robot's laser scan of a maize row to plants, leaves, traits and growth.**
 University of Bonn · PhenoRob research project RP-02 · Project 20 · 2026
 
 ![Scan dates](https://img.shields.io/badge/scan%20dates-5-2f8f4e)
 ![Crop](https://img.shields.io/badge/crop-maize-f2b705)
 ![Python](https://img.shields.io/badge/python-3.12-336699)
-![Data](https://img.shields.io/badge/point%20clouds-not%20in%20repo-lightgrey)
+![App](https://img.shields.io/badge/app-desktop%20GUI-8e44ad)
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/AmeedNazhurudeen/Ameed_plant_phenotyping/HEAD/media/hero_pipeline.gif" width="100%" alt="One maize row passing from raw scan to soil removal, stem and leaf, single plants and single leaves">
 </p>
-<p align="center"><sub>Real data, 29 June 2023 · pipeline on the <code>AMEED</code> branch</sub></p>
 
----
+## 👥 Who did what
 
-## 🧭 Start here
-
-| I want to... | Go to | By |
+| Member | Main contributions | Code |
 |---|---|---|
-| Run the **whole pipeline with an app** (dates aligned, traits, leaf IDs) | [`Deniston_code` › maize_pipeline_for_sharing](../../tree/Deniston_code/maize_pipeline_for_sharing) | Deniston |
-| Separate **plants and shoots** using geometry only | [`fadly` › Src/geometry_segmentation](../../tree/fadly/Src/geometry_segmentation) | Fadly |
-| Classify **stem vs leaf** and split single leaves | [`AMEED` › 01_RF_Pipeline](../../tree/AMEED/01_RF_Pipeline) | Ameed |
-| Draw **skeletons** and follow **growth** over dates | [`Abirami` › Src](../../tree/Abirami/Src) | Abirami |
-| Read the project goals | [`main` › literature review](Docs/literature%20review) | team |
+| **Deniston Antony** | 🖥️ App and GUI · full pipeline · soil removal · structure and leaf traits · leaf segmentation · time series and leaf IDs · ground truth | [`Deniston_code`](../../tree/Deniston_code/maize_pipeline_for_sharing) |
+| **Abdulla Fadly** | Plant and shoot segmentation · soil / plant tuning | [`fadly`](../../tree/fadly/Src/geometry_segmentation) |
+| **Ameed Nazhurudeen Sheik Ali** | Random Forest stem / leaf · tip tracing · template matching | [`AMEED`](../../tree/AMEED/01_RF_Pipeline) |
+| **Abirami Selvakumar** | Skeletons, leaf measurements and growth | [`Abirami`](../../tree/Abirami/Src) |
+| **Varun Teja** | Plant instances, plant base detection, occlusion handling (from the project plan) | no branch yet |
+
+**Supervisors:** Annika Tobies · Meltem Cantürk · Prof. Lasse Klingbeil
 
 ---
 
-## 🔬 The pipeline and who has code for it
+## 🗺️ Method timeline
 
 ```mermaid
-flowchart LR
-    A["📡 Raw scan"] --> B["🟫 Soil removal"]
-    B --> C["🌿 Stem or leaf"]
-    C --> D["🌽 Single plants"]
-    D --> E["🍃 Single leaves"]
-    E --> F["📏 Traits"]
-    F --> G["📈 Growth over dates"]
+flowchart TD
+    A["1 · Soil removal<br/>CSF + height above ground<br/><b>Deniston · Fadly</b>"]
+    B["2 · Stem or leaf<br/>Random Forest<br/><b>Ameed</b>"]
+    C["3 · Single plants<br/>geometry from the plant bases<br/><b>Fadly</b>"]
+    D["4 · Single leaves<br/>DBSCAN · tip tracing<br/><b>Deniston · Abirami · Ameed</b>"]
+    E["5 · Structure and leaf traits<br/><b>Deniston · Abirami</b>"]
+    F["6 · Hidden leaves<br/>template matching<br/><b>Ameed</b>"]
+    G["7 · Time series<br/>same plant, same leaf<br/><b>Deniston · Abirami</b>"]
+    H["8 · App and GUI<br/><b>Deniston</b>"]
+    A --> B --> C --> D --> E --> F --> G --> H
     classDef s fill:#eef3f8,stroke:#336699,color:#173f70
-    class A,B,C,D,E,F,G s
+    class A,B,C,D,E,F,G,H s
 ```
 
-| Step | Deniston | Fadly | Ameed | Abirami |
-|---|:---:|:---:|:---:|:---:|
-| 🟫 Soil removal | ✅ | | ✅ | |
-| 🌿 Stem or leaf | ✅ rules | | ✅ Random Forest | ✅ rules |
-| 🌽 Single plants | uses Fadly's | ✅ | ✅ | |
-| 🍃 Single leaves | ✅ DBSCAN | shoots | ✅ tip tracing | ✅ DBSCAN |
-| 📏 Traits | ✅ | | length | ✅ |
-| 📈 Across dates | ✅ | | early test | ✅ |
+[1 Soil](#1--soil-removal-csf) · [2 Random Forest](#2--stem-or-leaf-random-forest) · [3 Plants](#3--single-plants) · [4 Leaves](#4--single-leaves) · [5 Traits](#5--structure-and-leaf-traits) · [6 Templates](#6--template-matching) · [7 Time series](#7--time-series) · [8 App](#8--app-and-gui)
 
 ---
 
-## 📊 Results
+## 1 · Soil removal (CSF)
 
-> Scores below come from **different tests on different data**. Do not rank the methods against each other with them.
+**By Deniston and Fadly**
 
-### 🌿 Ameed · stem or leaf, single leaves
+A virtual cloth is dropped onto the flipped scan and settles on the ground (**Cloth Simulation Filter**). Height above that ground then separates soil from plants.
 
-| Test | Result |
+```
+raw scan  →  CSF ground model  →  height above ground  →  plants only
+```
+
+📂 [soil segmentation code](../../tree/Deniston_code/maize_pipeline_for_sharing/maize_soil_segmentation_main)
+
+## 2 · Stem or leaf (Random Forest)
+
+**By Ameed**
+
+Each point gets **46 numbers**: 42 describe the shape around it (line, sheet or lump) and 4 say where it sits in its plant. **500 trees** vote.
+
+| Test on a scan date the model never saw | Score |
 |---|---:|
-| Stem IoU on a scan date the model never saw | **0.70** |
-| Mean IoU (stem and leaf), same test | **0.82** |
-| Leaf overlap with 43 hand-cut leaves (tip tracing) | **85 %** |
+| Stem IoU | **0.70** |
+| Mean IoU (stem and leaf) | **0.82** |
 
-<p align="center">
-  <img src="../../blob/AMEED/01_RF_Pipeline/results/figures/Entire_row_all_scans_side.png?raw=true" width="90%" alt="The whole maize row on five scan dates, stem in brown and leaf in green">
-</p>
+<img src="../../blob/AMEED/01_RF_Pipeline/results/figures/junction_before_after.png?raw=true" width="80%" alt="Fewer unsure points where leaf meets stem after adding junction labels">
 
-### 🌽 Fadly · plants and shoots from geometry
+📂 [code and notes](../../tree/AMEED/01_RF_Pipeline)
+
+## 3 · Single plants
+
+**By Fadly** · used inside Deniston's pipeline
+
+Plants are grouped from their **bases** at the row, then each point follows a route through nearby points to its plant. Geometry only, no trained model.
 
 | Labelled 21 June scan | Mean IoU |
 |---|---:|
 | Whole plants | **94.2 %** |
 | Shoots | **59.6 %** |
 
-The settings were chosen on this same labelled scan, so expect lower numbers on new data. No trained model is used.
+<sub>Settings were chosen on this same scan, so expect lower numbers on new data.</sub>
 
-### 🧩 Deniston · full pipeline and cross-date matching
+📂 [geometry segmentation](../../tree/fadly/Src/geometry_segmentation)
 
-Every plant keeps one name on all dates, and leaves keep a leaf ID. Stage 9 is geometry only.
+## 4 · Single leaves
+
+**By Deniston, Abirami and Ameed**
+
+| Method | By | Idea |
+|---|---|---|
+| Adaptive **DBSCAN** + angle split + leaf check | Deniston | Group nearby points, split wide groups, merge pieces |
+| Adaptive **DBSCAN** | Abirami | Group nearby points, separate close leaves by angle |
+| **Tip tracing** | Ameed | Find each leaf tip, walk back to the stem, fill the leaf |
 
 <p align="center">
-  <img src="../../blob/Deniston_code/maize_pipeline_for_sharing/docs/alignment_report/figures/fig10_same_plant_over_time.png?raw=true" width="85%" alt="One plant on four scan dates, seen from above and from the side">
+  <img src="docs/media/tip_tracing.gif" width="90%" alt="Tip tracing on one real plant: walk from the stem, find tips, trace back, fill and number the leaves">
 </p>
 
-📄 [Pipeline flow and settings](../../blob/Deniston_code/maize_pipeline_for_sharing/docs/pipeline_flow_and_settings.pdf)
+Tip tracing reached **85 %** average overlap on 43 hand-cut leaves. It has **not yet been compared** with the DBSCAN methods on the same leaves.
 
-### 📈 Abirami · skeletons and growth of 14 plants
+## 5 · Structure and leaf traits
+
+**By Deniston and Abirami**
+
+```mermaid
+flowchart LR
+    A["Stem points"] --> B["Stem centreline<br/>Laplacian contraction"]
+    B --> C["Leaf junctions"]
+    C --> D["Midrib<br/>shortest path to the tip"]
+    D --> E["📏 length · width · area · angle"]
+    B --> F["📐 plant height · stem radius · leaf count"]
+```
+
+📂 [Deniston's pipeline](../../tree/Deniston_code/maize_pipeline_for_sharing/pipeline) · [Abirami's skeleton code](../../tree/Abirami/Src) · 📄 [settings, step by step](../../blob/Deniston_code/maize_pipeline_for_sharing/docs/pipeline_flow_and_settings.pdf)
+
+<img src="../../blob/Deniston_code/maize_pipeline_for_sharing/assets/gt_sample.png?raw=true" width="55%" alt="Ground truth sample: one plant with one label per organ">
+
+## 6 · Template matching
+
+**By Ameed** · early test
+
+A hidden leaf measures too short. A **template**, the median width shape of complete leaves from other dates, is stretched over the visible part to estimate the full length. It is geometric, not a trained model.
+
+<img src="docs/media/template_matching.png" width="90%" alt="Visible part of a leaf in green, template in blue, with seen, estimated and true length">
+
+| Tip hidden | Measure what is seen | Guess usual length | Template |
+|---|---:|---:|---:|
+| 20 % | 12.2 cm | 14.5 cm | 18.1 cm |
+| 40 % | 22.4 cm | 18.0 cm | 21.2 cm |
+| 60 % | 31.7 cm | 18.4 cm | **16.7 cm** |
+
+<sub>Average length error on 50 hand-cut leaves. The template is best only when most of the leaf is hidden.</sub>
+
+## 7 · Time series
+
+**By Deniston and Abirami**
+
+All dates are aligned, then clusters, plants, stems and leaves are matched to 29 June. A plant keeps one name and a leaf keeps a leaf ID. These IDs are not yet fully validated.
+
+<p align="center">
+  <img src="../../blob/Deniston_code/maize_pipeline_for_sharing/docs/alignment_report/figures/fig10_same_plant_over_time.png?raw=true" width="90%" alt="One plant followed over four scan dates">
+</p>
+
+**Growth of 14 plants** (Abirami)
 
 <p align="center">
   <img src="../../blob/Abirami/results/images/growth_analysis/growth_dashboard.png?raw=true" width="75%" alt="Stem length, total leaf length, leaf count and leaf angle over 40 days">
 </p>
 
-<details>
-<summary><b>More figures</b></summary>
+## 8 · App and GUI
 
-**Following one leaf over five dates**
+**By Deniston**
 
-<img src="../../blob/Abirami/results/images/leaf_output/02_leaf_growth_series.png?raw=true" width="100%" alt="One leaf on five scan dates">
+One desktop app runs the whole pipeline and shows every step.
 
-**Stem bases of all dates along the row**
+| In the app | What you can do |
+|---|---|
+| ⚙️ Setup | add scans and start a run |
+| 🔍 Step viewer | look at soil removal, plants, structure and cross-date matching |
+| 🧊 3D views | linked views of one plant on all dates, leaves coloured by ID |
+| ✅ Ground-truth check | compare a run with hand-labelled plants |
+| 📄 Reports | HTML and PDF reports of each run |
 
-<img src="../../blob/Abirami/results/images/changes_output/row_map_stem_bases.png?raw=true" width="100%" alt="Map of stem base positions">
+```bash
+git clone https://github.com/AmeedNazhurudeen/Moro-research-Project.git
+cd Moro-research-Project
+git switch Deniston_code
+cd maize_pipeline_for_sharing
+python -m venv venv
+source venv/bin/activate          # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python plant_structure_to_leaf.py
+```
 
-**Sample ground truth, one label per organ** (from the `Deniston_code` branch)
-
-<img src="../../blob/Deniston_code/maize_pipeline_for_sharing/assets/gt_sample.png?raw=true" width="60%" alt="One plant with a colour for each leaf">
-
-</details>
+Put the scans in `plant_structure_to_leaf_datasets/`. Full guide: [HOW_TO_RUN.md](../../blob/Deniston_code/maize_pipeline_for_sharing/HOW_TO_RUN.md)
 
 ---
 
 ## 🗂 Data
 
-| Scan | P1 | P2 | P3 | P4 | P5 |
-|---|---|---|---|---|---|
-| Date (2023) | 1 June | 21 June | 29 June | 5 July | 11 July |
+Five scan dates in 2023: **1 June, 21 June, 29 June, 5 July, 11 July** (MuST-C field scans, PhenoRob). The raw `.las` scans are **not** in this repository.
 
-* Source: **MuST-C** field scans, PhenoRob, University of Bonn (see [references](#-references)).
-* The raw `.las` / `.laz` scans are **not** in this repository. Put your copy in the folder each pipeline expects.
-* File names start with the date as `YYMMDD`, for example `230621pc_kinematic_calibration.las`.
+## 🎯 Next
 
----
-
-## ▶️ Quick start
-
-```bash
-git clone https://github.com/AmeedNazhurudeen/Moro-research-Project.git
-cd Moro-research-Project
-git switch <branch>      # Deniston_code · fadly · AMEED · Abirami
-```
-
-<details>
-<summary><b>Deniston</b> · app or terminal (Python 3.12)</summary>
-
-```bash
-cd maize_pipeline_for_sharing
-python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-python plant_structure_to_leaf.py # app   (terminal: python run_pipeline.py)
-```
-Scans go in `plant_structure_to_leaf_datasets/`. Full guide: [HOW_TO_RUN.md](../../blob/Deniston_code/maize_pipeline_for_sharing/HOW_TO_RUN.md)
-</details>
-
-<details>
-<summary><b>Fadly</b> · plants and shoots (Python 3.12, soil already removed)</summary>
-
-```bash
-pip install -r Src/geometry_segmentation/requirements.txt
-python Src/geometry_segmentation/compare_hierarchical_shoots.py \
-  --input plants_only.ply --output out \
-  --plant component_vote_22mm --shoot consensus_0.60 --voxel-mm 8
-```
-[Full guide](../../blob/fadly/Src/geometry_segmentation/README.md)
-</details>
-
-<details>
-<summary><b>Ameed</b> · stem/leaf, plants, leaves</summary>
-
-```bash
-cd 01_RF_Pipeline
-python pipeline/step1_downsample.py
-python pipeline/step2_remove_ground.py
-python pipeline/step3_train_predict.py
-python pipeline/step4_plant_instances.py
-python pipeline/step5_leaf_instances.py
-```
-Needs the scans and hand labels in `data/`, which are not in this branch. [Pipeline notes](../../blob/AMEED/01_RF_Pipeline/README.md). Latest version: [Ameed_plant_phenotyping](https://github.com/AmeedNazhurudeen/Ameed_plant_phenotyping)
-</details>
-
-<details>
-<summary><b>Abirami</b> · skeleton, traits, growth</summary>
-
-```bash
-pip install -r requirement.txt
-python Src/final_final_changes.py --input path/to/plant.las --output_dir results/skeleton_output
-python Src/changes.py
-python Src/leaf_growth.py --plant_id 1
-```
-The last two expect per-plant files and local folders. Check the paths at the top of each script first.
-</details>
-
----
-
-## 🤝 Working together
-
-* **One branch per person.** Do not push to someone else's branch, and never force-push.
-* **No point clouds or virtual environments** in Git (`*.las`, `*.laz`, `venv/`).
-* **State the test with every number:** which scan, which labels, and whether settings were chosen on them.
-* **To share code with everyone:** open a pull request into `main`.
-
-### 🎯 Open tasks
-
-- [ ] One shared set of hand labels (plants, stems, leaves)
-- [ ] Compare DBSCAN and tip tracing on the **same** leaves
+- [ ] Compare DBSCAN and tip tracing on the same leaves
 - [ ] Test on a scan date that was not used for settings
-- [ ] Estimate the length of hidden leaves (template matching, early test)
-- [ ] Check leaf IDs across dates against hand labels
-- [ ] Merge the branches into one pipeline
-
----
-
-## 👥 Team
-
-| Member | Branch |
-|---|---|
-| **Abdulla Fadly** | `fadly` |
-| **Abirami Selvakumar** | `Abirami` |
-| **Ameed Nazhurudeen Sheik Ali** | `AMEED` |
-| **Deniston Antony** | `Deniston_code` |
-| **Varun Teja** | no branch yet |
-
-**Supervisors:** Annika Tobies · Meltem Cantürk · Prof. Lasse Klingbeil
-
----
+- [ ] Improve template matching
+- [ ] Validate leaf IDs across dates
+- [ ] Merge all branches into one pipeline
 
 ## 📚 References
 
 * Y. L. Chong *et al.*, "The Multi-Sensor and Multi-Temporal Dataset of Multiple Crops for In-Field Phenotyping and Monitoring", *Scientific Data* 13:17, 2026. [doi:10.1038/s41597-025-06462-y](https://doi.org/10.1038/s41597-025-06462-y)
 * F. Esser *et al.*, "Field Robot for High-Throughput and High-Resolution 3D Plant Phenotyping", *IEEE Robotics & Automation Magazine* 30(4), 2023. [doi:10.1109/MRA.2023.3321402](https://doi.org/10.1109/MRA.2023.3321402)
+* W. Zhang *et al.*, "An Easy-to-Use Airborne LiDAR Data Filtering Method Based on Cloth Simulation", *Remote Sensing* 8(6):501, 2016.
 
-<sub>This page was drafted with AI assistance from each branch's code and notes. Please correct anything about your own part.</sub>
+<sub>Scores come from different tests on different data; do not rank methods with them. Page drafted with AI assistance from each branch's code and notes; please correct anything about your own part.</sub>
