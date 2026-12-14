@@ -100,7 +100,7 @@ Plants are grouped from their **bases** at the row, then each point follows a ro
 | **Tip tracing** | Ameed | Find each leaf tip, walk back to the stem, fill the leaf |
 
 <p align="center">
-  <img src="docs/media/tip_tracing.gif" width="90%" alt="Tip tracing on one real plant: walk from the stem, find tips, trace back, fill and number the leaves">
+  <img src="Docs/media/tip_tracing.gif" width="90%" alt="Tip tracing on one real plant: walk from the stem, find tips, trace back, fill and number the leaves">
 </p>
 
 Tip tracing reached **85 %** average overlap on 43 hand-cut leaves. It has **not yet been compared** with the DBSCAN methods on the same leaves.
@@ -128,7 +128,7 @@ flowchart LR
 
 A hidden leaf measures too short. A **template**, the median width shape of complete leaves from other dates, is stretched over the visible part to estimate the full length. It is geometric, not a trained model.
 
-<img src="docs/media/template_matching.png" width="90%" alt="Visible part of a leaf in green, template in blue, with seen, estimated and true length">
+<img src="Docs/media/template_matching.png" width="90%" alt="Visible part of a leaf in green, template in blue, with seen, estimated and true length">
 
 | Tip hidden | Measure what is seen | Guess usual length | Template |
 |---|---:|---:|---:|
